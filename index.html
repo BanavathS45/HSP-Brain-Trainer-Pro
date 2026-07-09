@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- SEO & App Identity -->
+    <title>HSP Brain Trainer Pro — Level Up Your Mind</title>
+    <meta name="description" content="Train your brain with 10 cognitive mini-games. Sharpen memory, logic, focus, and reaction speed. Track progress, earn XP, and level up daily." />
+    <meta name="keywords" content="brain training, memory games, sudoku, cognitive games, HSP, brain trainer" />
+    <meta name="author" content="HSP Brain Trainer Pro" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#8b5cf6" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="HSP Brain" />
+
+    <!-- Apple Touch Icons (fallback SVG if PNGs not generated) -->
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="HSP Brain Trainer Pro" />
+    <meta property="og:description" content="10 cognitive mini-games to sharpen your mind daily." />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts: Space Grotesk for Headings, Outfit for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- Pre-hydration Loader (replaced by React once loaded) -->
+      <style>
+        .preloader {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 100vh;
+          width: 100vw;
+          background-color: #0a0d16;
+          color: #f3f4f6;
+          font-family: 'Outfit', sans-serif;
+          position: absolute;
+          top: 0;
+          left: 0;
+          z-index: 999999;
+        }
+        .preloader-icon {
+          width: 80px;
+          height: 80px;
+          border-radius: 20px;
+          background: linear-gradient(135deg, #6366f1, #a855f7);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 40px;
+          font-weight: 800;
+          margin-bottom: 24px;
+          box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+          animation: pulseIcon 2s infinite ease-in-out;
+        }
+        .preloader-title {
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          margin-bottom: 12px;
+        }
+        .preloader-status {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 14px;
+          color: #9ca3af;
+        }
+        .spinner {
+          width: 16px;
+          height: 16px;
+          border: 2px solid rgba(255,255,255,0.2);
+          border-top-color: #a855f7;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+        }
+        .net-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #f59e0b; /* checking */
+        }
+        .net-dot.online { background: #10b981; }
+        .net-dot.offline { background: #ef4444; }
+        
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes pulseIcon {
+          0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7); }
+          70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(139, 92, 246, 0); }
+          100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+        }
+      </style>
+      <div class="preloader">
+        <div class="preloader-icon">HSP</div>
+        <div class="preloader-title">Brain Trainer Pro</div>
+        <div class="preloader-status">
+          <div id="net-indicator" class="net-dot"></div>
+          <span id="net-text">Checking internet connection...</span>
+          <div class="spinner" style="margin-left: 4px;"></div>
+        </div>
+      </div>
+      <script>
+        // Check internet status quickly while JS bundle downloads
+        const text = document.getElementById('net-text');
+        const dot = document.getElementById('net-indicator');
+        
+        function updateNetStatus() {
+          if (navigator.onLine) {
+            text.textContent = "Online - Loading assets...";
+            dot.className = "net-dot online";
+          } else {
+            text.textContent = "Offline Mode - Ready to play";
+            dot.className = "net-dot offline";
+          }
+        }
+        
+        // Initial check
+        setTimeout(updateNetStatus, 300);
+        
+        window.addEventListener('online', updateNetStatus);
+        window.addEventListener('offline', updateNetStatus);
+      </script>
+    </div>
+
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Register Service Worker for PWA -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('SW registered:', reg.scope))
+            .catch(err => console.warn('SW failed:', err));
+        });
+      }
+    </script>
+  </body>
+</html>
